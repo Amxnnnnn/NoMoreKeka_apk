@@ -140,34 +140,14 @@ auth_basics/windows/flutter/ephemeral/
 prac_project/
 
 # ============================================
-# Documentation (Keep only essential docs)
+# Documentation (Excluded - internal only)
 # ============================================
-# Temporary fix/diagnostic documents
-DIAGNOSTIC_REPORT.md
-FIXES_APPLIED.md
-FIXES_SUMMARY.md
-ALL_ISSUES_RESOLVED.md
-DISK_SPACE_CRITICAL_FIX.md
-APPLY_LEAVE_RESPONSIVE_FIX.md
-LEAVE_TYPE_DROPDOWN_FIX.md
-REGISTRATION_OTP_FIX.md
-ENDPOINT_FIX.md
-RATE_LIMITER_DISABLED.md
-LIGHT_THEME_UPDATE.md
-WIRING_COMPLETE.md
-UI_BEFORE_AFTER.md
-UI_IMPLEMENTATION_SUMMARY.md
-UI_UPGRADE_COMPLETE.md
-TASK_11_COMPLETION_SUMMARY.md
-FINAL_CHECKPOINT_VERIFICATION.md
-test-login-flow.md
-mdFiles
-prac_project
+mdFiles/
 
 # ============================================
-# Kiro Specs (Keep for development)
+# Kiro AI Assistant Files (Excluded from repo)
 # ============================================
-# .kiro/ folder is kept for development workflow
+.kiro/
 
 # ============================================
 # Git
