@@ -1,0 +1,177 @@
+# ============================================
+# NoMoreKeka - Root .gitignore
+# ============================================
+
+# ============================================
+# Environment & Secrets
+# ============================================
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# ============================================
+# Dependencies
+# ============================================
+node_modules/
+auth_basics/.dart_tool/
+auth_basics/.flutter-plugins
+auth_basics/.flutter-plugins-dependencies
+auth_basics/.pub-cache/
+auth_basics/.pub/
+auth_basics/pubspec.lock
+
+# ============================================
+# Build Outputs
+# ============================================
+build/
+dist/
+out/
+auth_basics/build/
+backend/dist/
+*.js.map
+*.d.ts.map
+
+# ============================================
+# Database
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+prisma/migrations/
+*.sql.backup
+
+# ============================================
+# Logs
+# ============================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# ============================================
+# IDE & Editors
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ============================================
+# OS Files
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ============================================
+# Testing & Coverage
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+test-results/
+playwright-report/
+
+# ============================================
+# Temporary Files
+# ============================================
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+.cache/
+
+# ============================================
+# Documentation Build
+# ============================================
+**/doc/api/
+docs/_build/
+site/
+
+# ============================================
+# Flutter Specific
+# ============================================
+auth_basics/.dart_tool/
+auth_basics/.flutter-plugins
+auth_basics/.flutter-plugins-dependencies
+auth_basics/.packages
+auth_basics/.pub-cache/
+auth_basics/.pub/
+auth_basics/build/
+auth_basics/coverage/
+auth_basics/lib/generated_plugin_registrant.dart
+auth_basics/.flutter-plugins-dependencies
+auth_basics/.metadata
+
+# Flutter build artifacts
+auth_basics/android/app/debug
+auth_basics/android/app/profile
+auth_basics/android/app/release
+auth_basics/ios/Flutter/.last_build_id
+auth_basics/macos/Flutter/ephemeral/
+auth_basics/linux/flutter/ephemeral/
+auth_basics/windows/flutter/ephemeral/
+
+
+# ============================================
+# Practice/Test Projects (Not for production)
+# ============================================
+prac_project/
+
+# ============================================
+# Documentation (Keep only essential docs)
+# ============================================
+# Temporary fix/diagnostic documents
+DIAGNOSTIC_REPORT.md
+FIXES_APPLIED.md
+FIXES_SUMMARY.md
+ALL_ISSUES_RESOLVED.md
+DISK_SPACE_CRITICAL_FIX.md
+APPLY_LEAVE_RESPONSIVE_FIX.md
+LEAVE_TYPE_DROPDOWN_FIX.md
+REGISTRATION_OTP_FIX.md
+ENDPOINT_FIX.md
+RATE_LIMITER_DISABLED.md
+LIGHT_THEME_UPDATE.md
+WIRING_COMPLETE.md
+UI_BEFORE_AFTER.md
+UI_IMPLEMENTATION_SUMMARY.md
+UI_UPGRADE_COMPLETE.md
+TASK_11_COMPLETION_SUMMARY.md
+FINAL_CHECKPOINT_VERIFICATION.md
+test-login-flow.md
+mdFiles
+prac_project
+
+# ============================================
+# Kiro Specs (Keep for development)
+# ============================================
+# .kiro/ folder is kept for development workflow
+
+# ============================================
+# Git
+# ============================================
+*.orig
+*.rej
+
