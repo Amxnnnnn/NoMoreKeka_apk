@@ -1,0 +1,171 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String          @id @default(cuid())
+  email          String          @unique
+  name           String?
+  passwordHash   String
+  isVerified     Boolean         @default(false)
+  role           Role            @default(EMPLOYEE)
+  companyId      String
+  departmentId   String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  otps           OTP[]
+  company        Company         @relation(fields: [companyId], references: [id])
+  department     Department?     @relation(fields: [departmentId], references: [id])
+  leaves         Leave[]
+  leaveBalances  LeaveBalance[]
+  approvedLeaves Leave[]         @relation("ApprovedBy")
+  managedTeams   Team[]          @relation("TeamManager")
+  teamMembership TeamMember[]
+
+  @@map("users")
+}
+
+model Company {
+  id          String       @id @default(cuid())
+  name        String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  users       User[]
+  departments Department[]
+  leaveTypes  LeaveType[]
+  teams       Team[]
+
+  @@map("companies")
+}
+
+model OTP {
+  id        String     @id @default(cuid())
+  code      String
+  purpose   OTPPurpose
+  expiresAt DateTime
+  userId    String
+  createdAt DateTime   @default(now())
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("otps")
+}
+
+enum Role {
+  EMPLOYEE
+  MANAGER
+  HR
+  ADMIN
+}
+
+enum OTPPurpose {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+}
+
+model Department {
+  id        String   @id @default(cuid())
+  name      String
+  companyId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  company   Company  @relation(fields: [companyId], references: [id])
+  users     User[]
+
+  @@map("departments")
+}
+
+model LeaveType {
+  id            String          @id @default(cuid())
+  name          String
+  description   String?
+  defaultDays   Int
+  companyId     String
+  isActive      Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  company       Company         @relation(fields: [companyId], references: [id])
+  leaves        Leave[]
+  leaveBalances LeaveBalance[]
+
+  @@map("leave_types")
+}
+
+model Leave {
+  id           String     @id @default(cuid())
+  userId       String
+  leaveTypeId  String
+  startDate    DateTime
+  endDate      DateTime
+  days         Int
+  reason       String
+  status       LeaveStatus @default(PENDING)
+  approvedBy   String?
+  respondedAt  DateTime?
+  comments     String?
+  appliedAt    DateTime   @default(now())
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  user         User       @relation(fields: [userId], references: [id])
+  leaveType    LeaveType  @relation(fields: [leaveTypeId], references: [id])
+  approver     User?      @relation("ApprovedBy", fields: [approvedBy], references: [id])
+
+  @@map("leaves")
+}
+
+model LeaveBalance {
+  id            String    @id @default(cuid())
+  userId        String
+  leaveTypeId   String
+  year          Int
+  totalDays     Int
+  usedDays      Int       @default(0)
+  remainingDays Int
+  carryForward  Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  user          User      @relation(fields: [userId], references: [id])
+  leaveType     LeaveType @relation(fields: [leaveTypeId], references: [id])
+
+  @@unique([userId, leaveTypeId, year])
+  @@map("leave_balances")
+}
+
+model Team {
+  id        String       @id @default(cuid())
+  name      String
+  managerId String
+  companyId String
+  isActive  Boolean      @default(true)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  manager   User         @relation("TeamManager", fields: [managerId], references: [id])
+  company   Company      @relation(fields: [companyId], references: [id])
+  members   TeamMember[]
+
+  @@map("teams")
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  teamId    String
+  userId    String
+  createdAt DateTime @default(now())
+  team      Team     @relation(fields: [teamId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([teamId, userId])
+  @@map("team_members")
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
