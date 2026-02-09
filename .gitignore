@@ -165,9 +165,9 @@ mdFiles
 prac_project
 
 # ============================================
-# Kiro Specs (Keep for development)
+# Kiro Specs (Exclude from GitHub)
 # ============================================
-# .kiro/ folder is kept for development workflow
+.kiro/
 
 # ============================================
 # Git
